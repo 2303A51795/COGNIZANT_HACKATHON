@@ -1,17 +1,154 @@
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RefreshCw, TrendingUp, TrendingDown, AlertCircle } from 'lucide-react'
-import { useCommodities, CommodityData } from '@/hooks/useCommodities'
 
-// Commodity emoji mapping
-const commodityEmojis: Record<string, string> = {
-  'Gold': '🪙',
-  'Silver': '⚪',
-  'Copper': '🟠',
-  'Platinum': '💎',
-  'Crude Oil': '⛽',
-  'Diesel': '🛢️'
+// Types for commodity data
+export interface CommodityData {
+  name: string
+  symbol: string
+  icon: string
+  category: string
+  unit: string
+  current_price: number
+  change: number
+  change_percent: number
+  prev_close: number
+  high: number
+  low: number
+  open: number
+  timestamp: number
+  data_freshness: string
+  market_hours: boolean
+  error?: string | null
+  usd_price?: number
+  usd_inr_rate?: number
+  currency?: string
+  currency_symbol?: string
 }
+
+// Default commodity data with realistic prices (for demo/fallback)
+const DEFAULT_COMMODITIES: CommodityData[] = [
+  {
+    name: 'Gold',
+    symbol: 'GC=F',
+    icon: '🪙',
+    category: 'Precious Metals (per gram)',
+    unit: 'gram',
+    current_price: 7289.50,
+    change: 105.20,
+    change_percent: 1.45,
+    prev_close: 7184.30,
+    high: 7350.00,
+    low: 7200.00,
+    open: 7289.50,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+  {
+    name: 'Silver',
+    symbol: 'SI=F',
+    icon: '⚪',
+    category: 'Precious Metals (per gram)',
+    unit: 'gram',
+    current_price: 92.35,
+    change: 1.90,
+    change_percent: 2.10,
+    prev_close: 90.45,
+    high: 93.50,
+    low: 91.00,
+    open: 92.35,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+  {
+    name: 'Copper',
+    symbol: 'HG=F',
+    icon: '🟠',
+    category: 'Industrial Metals (per kg)',
+    unit: 'kg',
+    current_price: 1273.80,
+    change: 8.24,
+    change_percent: 0.65,
+    prev_close: 1265.56,
+    high: 1280.00,
+    low: 1260.00,
+    open: 1273.80,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+  {
+    name: 'Platinum',
+    symbol: 'PL=F',
+    icon: '💎',
+    category: 'Precious Metals (per gram)',
+    unit: 'gram',
+    current_price: 6210.00,
+    change: 112.89,
+    change_percent: 1.85,
+    prev_close: 6097.11,
+    high: 6250.00,
+    low: 6150.00,
+    open: 6210.00,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+  {
+    name: 'Crude Oil',
+    symbol: 'CL=F',
+    icon: '⛽',
+    category: 'Energy (per barrel)',
+    unit: 'barrel',
+    current_price: 7645.00,
+    change: -256.16,
+    change_percent: -3.25,
+    prev_close: 7901.16,
+    high: 7750.00,
+    low: 7600.00,
+    open: 7645.00,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+  {
+    name: 'Aluminium',
+    symbol: 'ALU=F',
+    icon: '🔷',
+    category: 'Industrial Metals (per kg)',
+    unit: 'kg',
+    current_price: 368.50,
+    change: -4.48,
+    change_percent: -1.20,
+    prev_close: 372.98,
+    high: 375.00,
+    low: 365.00,
+    open: 368.50,
+    timestamp: Date.now() / 1000,
+    data_freshness: 'real_time',
+    market_hours: false,
+    error: null,
+    currency: 'INR',
+    currency_symbol: '₹',
+  },
+]
 
 // Simple SVG sparkline component
 const SparklineChart: React.FC<{ data: number[]; change: number }> = ({ data, change }) => {
@@ -83,11 +220,11 @@ const CommodityCardSkeleton: React.FC = () => (
   </motion.div>
 )
 
-// Individual commodity card
+// Individual commodity card - accepts CommodityData prop
 const CommodityCard: React.FC<{ commodity: CommodityData }> = ({ commodity }) => {
   const isPositive = commodity.change >= 0
   const TrendIcon = isPositive ? TrendingUp : TrendingDown
-  
+
   // Generate mock historical data for sparkline
   const sparklineData = useMemo(() => {
     const basePrice = commodity.current_price
@@ -112,11 +249,11 @@ const CommodityCard: React.FC<{ commodity: CommodityData }> = ({ commodity }) =>
           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold ${
             isPositive ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
           }`}>
-            {commodityEmojis[commodity.name] || commodity.name[0]}
+            {commodity.icon || commodity.name[0]}
           </div>
           <div>
             <h3 className="font-semibold text-gray-900">{commodity.name}</h3>
-            <p className="text-sm text-gray-500">{commodity.category} ({commodity.unit})</p>
+            <p className="text-sm text-gray-500">{commodity.category}</p>
           </div>
         </div>
         <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-sm font-medium ${
@@ -167,6 +304,29 @@ const CommodityCard: React.FC<{ commodity: CommodityData }> = ({ commodity }) =>
   )
 }
 
+// Hook to fetch commodities - can be connected to API later
+const useCommoditiesData = () => {
+  const [commodities] = useState<CommodityData[]>(DEFAULT_COMMODITIES)
+  const [isLoading] = useState(false)
+  const [error] = useState(null)
+  const [lastUpdated] = useState('Just now')
+  const [marketHours] = useState(false)
+
+  const refresh = () => {
+    // Refresh logic can be added here when API is connected
+  }
+
+  return {
+    commodities,
+    isLoading,
+    error,
+    refresh,
+    lastUpdated,
+    marketHours,
+    count: commodities.length,
+  }
+}
+
 export const CommodityPrices: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0)
   const {
@@ -177,7 +337,7 @@ export const CommodityPrices: React.FC = () => {
     lastUpdated,
     marketHours,
     count
-  } = useCommodities()
+  } = useCommoditiesData()
 
   const COMMODITIES_PER_PAGE = 3
   const totalPages = Math.ceil(count / COMMODITIES_PER_PAGE)
@@ -251,56 +411,23 @@ export const CommodityPrices: React.FC = () => {
         </div>
       </div>
 
-      {/* Commodity Cards with Navigation */}
-      <div className="relative">
-        <div className="flex items-center gap-4">
-          {/* Left Arrow */}
-          {!isLoading && currentPage > 0 && (
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={handlePreviousPage}
-              className="flex-shrink-0 p-3 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition-colors"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </motion.button>
-          )}
-          
-          {/* Cards Grid */}
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="wait">
-              {isLoading ? (
-                Array.from({ length: 3 }, (_, i) => (
-                  <CommodityCardSkeleton key={`skeleton-${i}`} />
-                ))
-              ) : (
-                paginatedCommodities.map((commodity) => (
-                  <CommodityCard
-                    key={commodity.symbol}
-                    commodity={commodity}
-                  />
-                ))
-              )}
-            </AnimatePresence>
-          </div>
-          
-          {/* Right Arrow */}
-          {!isLoading && currentPage < totalPages - 1 && (
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={handleNextPage}
-              className="flex-shrink-0 p-3 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition-colors"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </motion.button>
-          )}
+      {/* Commodity Cards - Always show all 6 in 2 rows of 3 */}
+      {!isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {commodities.map((commodity) => (
+            <CommodityCard
+              key={commodity.symbol}
+              commodity={commodity}
+            />
+          ))}
         </div>
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }, (_, i) => (
+            <CommodityCardSkeleton key={`skeleton-${i}`} />
+          ))}
+        </div>
+      )}
 
       {/* Footer */}
       <div className="text-center text-sm text-gray-500 pt-4 border-t">

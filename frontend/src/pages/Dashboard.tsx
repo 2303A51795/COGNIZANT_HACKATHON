@@ -8,6 +8,8 @@ import AnimatedList from '@/components/ui/AnimatedList'
 import SupplyChainStocksRisk from '@/components/dashboard/SupplyChainStocksRisk'
 import { CommodityPrices } from '@/components/dashboard/CommodityPrices'
 import { ForexRates } from '@/components/dashboard/ForexRates'
+import WorldRiskMap from '@/components/dashboard/WorldRiskMap'
+import GlobalTopNewsFeed from '@/components/dashboard/GlobalTopNewsFeed'
 
 type TabId = 'overview' | 'market' | 'risk' | 'supply' | 'system'
 
@@ -316,24 +318,13 @@ export default function Dashboard() {
           <SupplyChainStocksRisk />
         </div>
 
-        {/* Global Disaster Alerts */}
-        {disasters.length > 0 && (
-          <div className="bg-red-50/50 backdrop-blur-md rounded-2xl p-6 border border-red-200/60 mb-6 animate-in-up">
-            <h3 className="text-sm font-black text-red-800 uppercase tracking-wider mb-5 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-red-600" /> Global Disaster Alerts (GDACS)
-            </h3>
-            <AnimatedList
-              items={disasters}
-              containerHeight="350px"
-              renderItem={(d) => (
-                <div className="flex items-center justify-between text-[15px] bg-white rounded-xl p-4 border border-red-100 shadow-sm hover:shadow-md transition-all group">
-                  <span className="text-gray-900 font-medium group-hover:text-red-700 transition-colors">{String(d.title || '')}</span>
-                  <span className="text-xs text-gray-400 font-mono bg-gray-50 px-2 py-1 rounded-lg border border-gray-100">{String(d.date || '')}</span>
-                </div>
-              )}
-            />
-          </div>
-        )}
+        {/* Global Top News Feed */}
+        <div className="bg-white/70 backdrop-blur-xl rounded-2xl p-6 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6 animate-in-up">
+          <h3 className="text-sm font-black text-gray-800 uppercase tracking-wider mb-5 flex items-center gap-2">
+            <Globe className="w-5 h-5 text-blue-600" /> Global Top News
+          </h3>
+          <GlobalTopNewsFeed apiEndpoint="/api/global-news" itemsPerPage={5} />
+        </div>
       </>)}
 
       {/* ── Market Tab ── */}

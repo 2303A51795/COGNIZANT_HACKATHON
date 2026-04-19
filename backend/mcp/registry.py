@@ -121,6 +121,12 @@ def _register_all_tools():
     from backend.mcp.tools.gnews_tools import TOOLS as gnews_tools
     from backend.mcp.tools.marketaux_tools import TOOLS as marketaux_tools
     from backend.mcp.tools.graphhopper_tools import TOOLS as graphhopper_tools
+    from backend.mcp.tools.air_quality_tools import TOOLS as air_quality_tools
+    from backend.mcp.tools.flight_tracking_tools import TOOLS as flight_tracking_tools
+    from backend.mcp.tools.geocoding_country_tools import TOOLS as geocoding_country_tools
+    from backend.mcp.tools.vat_comply_tools import TOOLS as vat_comply_tools
+    from backend.mcp.tools.opencorporates_tools import TOOLS as opencorporates_tools
+    from backend.mcp.tools.wikidata_tools import TOOLS as wikidata_tools
 
     for reg in [reg_news, reg_supplier, reg_shipping, reg_commodity, reg_finance, reg_social, reg_firecrawl, reg_yahoo_finance]:
         reg()
@@ -148,6 +154,12 @@ def _register_all_tools():
         (gnews_tools, "news"),
         (marketaux_tools, "financial"),
         (graphhopper_tools, "logistics"),
+        (air_quality_tools, "environmental"),
+        (flight_tracking_tools, "logistics"),
+        (geocoding_country_tools, "geocoding"),
+        (vat_comply_tools, "tax"),
+        (opencorporates_tools, "government"),
+        (wikidata_tools, "knowledge"),
     ]:
         for t in tool_list:
             register_tool(

@@ -4,7 +4,7 @@ from starlette.responses import JSONResponse
 
 from backend.auth_keys import api_keys_list, mcp_api_keys_list
 
-PUBLIC_ENDPOINTS = {"/health", "/ready", "/docs", "/openapi.json", "/redoc", "/test", "/metrics", "/market/ticker", "/market/risk-dashboard", "/market/brand-intel", "/market/supply-chain-stocks", "/market/commodity-prices", "/market/forex-rates"}
+PUBLIC_ENDPOINTS = {"/health", "/ready", "/docs", "/openapi.json", "/redoc", "/test", "/metrics", "/market/ticker", "/market/risk-dashboard", "/market/brand-intel", "/market/supply-chain-stocks", "/market/commodity-prices", "/market/forex-rates", "/global-news"}
 PUBLIC_PREFIXES = ("/market/company/",)
 
 

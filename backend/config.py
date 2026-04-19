@@ -59,7 +59,9 @@ class Settings(BaseSettings):
     # External Data APIs
     newsapi_key: str = ""
     firecrawl_api_key: str = ""
-    firecrawl_base_url: str = ""  # Self-hosted Firecrawl URL (e.g. http://localhost:3002)
+    firecrawl_base_url: str = (
+        ""  # Self-hosted Firecrawl URL (e.g. http://localhost:3002)
+    )
     finnhub_api_key: str = ""
     fred_api_key: str = ""
     bytez_api_key: str = ""
@@ -84,6 +86,17 @@ class Settings(BaseSettings):
     gnews_api_key: str = ""
     marketaux_api_key: str = ""
     graphhopper_api_key: str = ""
+
+    # Newly Added APIs
+    openuv_api_key: str = ""
+    openaq_api_key: str = ""
+    aviationstack_api_key: str = ""
+    openchargemap_api_key: str = ""
+    opencage_api_key: str = ""
+    ipstack_api_key: str = ""
+    nasa_api_key: str = ""
+    vessel_api_key: str = ""
+    tracingmore_api_key: str = ""
 
     # App
     cors_origins: str = "http://localhost:3000,http://localhost:8000"

@@ -254,6 +254,70 @@ MCP_SERVERS: dict[str, MCPServerDef] = {
         rate_limit_per_minute=20,
         health_check_tool="gh_geocode",
     ),
+    "environmental_risk": MCPServerDef(
+        name="environmental_risk",
+        description="Environmental Risk — Air quality forecasts, current AQI, PM2.5/PM10 from Open-Meteo. No API key needed.",
+        tools=[
+            "air_quality_forecast",
+            "air_quality_current",
+        ],
+        allowed_agents=["risk", "logistics", "moderator"],
+        rate_limit_per_minute=30,
+        health_check_tool="air_quality_current",
+    ),
+    "flight_cargo": MCPServerDef(
+        name="flight_cargo",
+        description="Flight & Air Cargo Tracking — Real-time flight positions, arrivals, departures from OpenSky Network. No API key needed.",
+        tools=[
+            "flight_tracker",
+            "flight_arrivals",
+            "flight_departures",
+        ],
+        allowed_agents=["logistics", "supply", "moderator"],
+        rate_limit_per_minute=12,
+        health_check_tool="flight_tracker",
+    ),
+    "geocoding_supplier": MCPServerDef(
+        name="geocoding_supplier",
+        description="Geocoding & Supplier Mapping — REST Countries, Nominatim geocode/reverse, ip-api, GeoJS. No API key needed.",
+        tools=[
+            "country_info",
+            "countries_by_region",
+            "nominatim_geocode",
+            "nominatim_reverse",
+            "ip_geolocation",
+            "geojs_ip_lookup",
+        ],
+        allowed_agents=["supply", "logistics", "risk", "moderator"],
+        rate_limit_per_minute=20,
+        health_check_tool="country_info",
+    ),
+    "tax_compliance": MCPServerDef(
+        name="tax_compliance",
+        description="Tax & Compliance — VAT validation, VAT rates, exchange rates from VATComply. No API key needed.",
+        tools=[
+            "vat_validate",
+            "vat_rates",
+            "vatcomply_exchange_rate",
+        ],
+        allowed_agents=["finance", "supply", "moderator"],
+        rate_limit_per_minute=20,
+        health_check_tool="vat_rates",
+    ),
+    "corporate_intel": MCPServerDef(
+        name="corporate_intel",
+        description="Corporate Intelligence — OpenCorporates company search/details, Wikidata entity search/SPARQL. No API key needed.",
+        tools=[
+            "opencorporates_search",
+            "opencorporates_details",
+            "wikidata_search",
+            "wikidata_entity",
+            "wikidata_sparql",
+        ],
+        allowed_agents=["risk", "supply", "market", "brand", "moderator"],
+        rate_limit_per_minute=15,
+        health_check_tool="opencorporates_search",
+    ),
 }
 
 
@@ -262,19 +326,24 @@ MCP_SERVERS: dict[str, MCPServerDef] = {
 # ---------------------------------------------------------------------------
 AGENT_SERVER_MAP: dict[str, list[str]] = {
     "risk":       ["news_geopolitical", "web_intel", "climate_risk", "cyber_vulnerability",
-                   "enhanced_finance", "forex_backup", "rag"],
-    "supply":     ["erp_inventory", "shipping_logistics", "route_optimization", "web_intel", "rag"],
-    "logistics":  ["shipping_logistics", "climate_risk", "route_optimization", "web_intel", "rag"],
+                   "enhanced_finance", "forex_backup", "environmental_risk", "geocoding_supplier",
+                   "corporate_intel", "rag"],
+    "supply":     ["erp_inventory", "shipping_logistics", "route_optimization", "web_intel",
+                   "geocoding_supplier", "tax_compliance", "flight_cargo", "rag"],
+    "logistics":  ["shipping_logistics", "climate_risk", "route_optimization", "web_intel",
+                   "environmental_risk", "flight_cargo", "geocoding_supplier", "rag"],
     "market":     ["finance_market", "commodity_prices", "market_radar", "web_intel",
-                   "enhanced_finance", "forex_backup", "rag"],
+                   "enhanced_finance", "forex_backup", "corporate_intel", "rag"],
     "finance":    ["finance_market", "commodity_prices", "market_radar", "erp_inventory",
-                   "enhanced_finance", "forex_backup", "web_intel", "rag"],
+                   "enhanced_finance", "forex_backup", "web_intel", "tax_compliance", "rag"],
     "brand":      ["web_intel", "news_geopolitical", "market_radar",
-                   "enhanced_finance", "forex_backup", "rag"],
+                   "enhanced_finance", "forex_backup", "corporate_intel", "rag"],
     "moderator":  ["news_geopolitical", "shipping_logistics", "erp_inventory",
                    "finance_market", "web_intel", "commodity_prices", "market_radar",
                    "climate_risk", "cyber_vulnerability", "enhanced_finance",
-                   "forex_backup", "route_optimization", "rag"],
+                   "forex_backup", "route_optimization", "environmental_risk",
+                   "flight_cargo", "geocoding_supplier", "tax_compliance",
+                   "corporate_intel", "rag"],
 }
 
 
